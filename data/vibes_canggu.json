@@ -1,0 +1,72 @@
+[
+  {
+    "tag": "laptop-friendly",
+    "label": "Laptop Warrior",
+    "color": "#4169E1",
+    "keywords": ["laptop", "wifi", "wi-fi", "outlets", "plugs", "coworking", "computer", "remote work", "workspace", "digital nomad", "nomad friendly", "work here", "good for work", "laptop friendly", "bring laptop", "outlets available", "power sockets", "socket", "work from", "wfc", "getting work done", "productive", "work session", "focused work", "work environment", "people are working", "work friendly"],
+    "excludeContext": ["work for them", "work here as", "staff work", "employees work"]
+  },
+  {
+    "tag": "specialty-coffee",
+    "label": "Coffee Snob",
+    "color": "#D2691E",
+    "keywords": ["v60", "chemex", "aeropress", "batch brew", "single origin", "roastery", "specialty coffee", "barista", "flat white", "pour over", "filter coffee", "quality espresso", "third wave", "coffee quality", "best coffee"],
+    "excludeContext": []
+  },
+  {
+    "tag": "fast-wifi",
+    "label": "Zoom Ready",
+    "color": "#32CD32",
+    "keywords": ["fast wifi", "good wifi", "great wifi", "excellent wifi", "good internet", "stable connection", "zoom", "video call", "upload speed", "strong wifi", "reliable internet", "fiber", "fast internet", "wifi speed"],
+    "excludeContext": ["no wifi", "bad wifi", "slow wifi", "wifi is slow", "wifi sucks", "terrible wifi", "wifi doesn't work"]
+  },
+  {
+    "tag": "quiet-focus",
+    "label": "Deep Work",
+    "color": "#9370DB",
+    "keywords": ["quiet place", "peaceful", "quiet atmosphere", "quiet spot", "library vibe", "silent", "calm atmosphere", "good for reading", "perfect for reading", "study spot", "good for studying", "concentration", "not loud", "not noisy", "not too loud", "nice and quiet"],
+    "excludeContext": ["reading this", "reading reviews", "reading the menu", "not quiet", "not peaceful", "too loud", "very loud", "extremely loud"]
+  },
+  {
+    "tag": "beach-vibes",
+    "label": "Beach Vibes",
+    "color": "#00CED1",
+    "keywords": ["beach view", "ocean view", "sea view", "sunset view", "beachfront", "beach location", "near beach", "by the beach", "steps from beach", "beach walk", "ocean breeze", "beach atmosphere"],
+    "excludeContext": []
+  },
+  {
+    "tag": "healthy-food",
+    "label": "Health Nut",
+    "color": "#32CD32",
+    "keywords": ["smoothie bowl", "acai bowl", "vegan options", "healthy food", "healthy options", "organic food", "gluten free", "superfood", "fresh juice", "plant based", "healthy menu", "healthy choices"],
+    "excludeContext": ["not healthy", "unhealthy"]
+  },
+  {
+    "tag": "cozy-vibe",
+    "label": "Cozy Vibes",
+    "color": "#FF6B6B",
+    "keywords": ["cozy place", "cozy atmosphere", "cosy", "warm atmosphere", "comfortable seating", "homey feel", "inviting space", "welcoming vibe", "intimate setting", "charming place", "chill vibe", "relaxed atmosphere", "comfortable", "comfy", "relaxing", "laid back", "nice atmosphere", "good vibes", "great atmosphere", "lovely place"],
+    "excludeContext": ["not cozy", "not comfortable", "uncomfortable"]
+  },
+  {
+    "tag": "instagram-worthy",
+    "label": "Insta-Ready",
+    "color": "#FF69B4",
+    "keywords": ["instagram worthy", "instagrammable", "photogenic", "aesthetic place", "beautiful decor", "beautiful interior", "nice design", "gorgeous interior", "pretty place", "photo spot", "great for photos", "aesthetic", "beautiful space", "stunning", "gorgeous", "beautifully designed", "stylish"],
+    "excludeContext": []
+  },
+  {
+    "tag": "people-watching",
+    "label": "People Watching",
+    "color": "#FFA500",
+    "keywords": ["terrace", "window seat", "great view", "people watching", "busy street", "lively atmosphere", "outdoor seating", "patio", "sidewalk seating"],
+    "excludeContext": []
+  },
+  {
+    "tag": "pastry-heaven",
+    "label": "Carb Loading",
+    "color": "#FFD700",
+    "keywords": ["croissant", "fresh croissant", "pastry", "amazing pastry", "bakery", "freshly baked", "cinnamon bun", "pain au chocolat", "sourdough", "fresh bread", "baked goods", "pastries"],
+    "excludeContext": []
+  }
+]

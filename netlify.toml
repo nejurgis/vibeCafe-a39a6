@@ -1,0 +1,13 @@
+# Netlify configuration for VibeCafe
+
+[build]
+  # Build command to bake database into static JSON
+  command = "npm run build"
+
+  # Directory to publish (frontend with baked JSON)
+  publish = "frontend"
+
+  # Functions directory for serverless analytics
+  functions = "netlify/functions"
+
+# No redirects needed - frontend directly fetches data.json and vibes.json

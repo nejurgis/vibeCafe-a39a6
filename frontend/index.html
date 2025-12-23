@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCafe - Find Your Perfect Spot in Vilnius</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Logo in corner -->
+  <h1 class="logo">VibeCafe</h1>
+
+  <!-- Mode Toggle: Work | Hang -->
+  <div class="mode-toggle-container">
+    <button id="mode-work" class="mode-btn" onclick="window.setMode('work')">
+      💻 Work
+    </button>
+    <button id="mode-hang" class="mode-btn active" onclick="window.setMode('hang')">
+      ☕ Hang
+    </button>
+  </div>
+
+  <!-- Map container -->
+  <div id="map"></div>
+
+  <!-- Filters at bottom -->
+  <div class="filters-container">
+    <div id="filters" class="filters">
+      <!-- Filters will be dynamically inserted here -->
+    </div>
+    <button id="clear-filters" class="clear-btn-x" style="display: none;">×</button>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="loading">
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <p>Finding your perfect spots...</p>
+    </div>
+  </div>
+
+  <!-- 📍 Locate Me Button -->
+  <button id="locate-btn"
+          onclick="window.locateUser()"
+          aria-label="Find my location">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="16"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+  </button>
+
+  <!-- 🍷 Support Button with Personal Touch -->
+  <div id="support-container" style="position: fixed; bottom: 25px; right: 25px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+    <!-- Hover Message -->
+    <div id="support-message" style="background: white; padding: 12px 16px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); margin-bottom: 12px; max-width: 220px; font-size: 13px; color: #333; line-height: 1.4; display: none; border: 1px solid #eee;">
+      <p style="margin: 0;"><b>Solo builder here!</b> 👋<br>Finding the perfect work spot shouldn't be hard. If this helped, a glass of wine would mean the world!</p>
+    </div>
+
+    <!-- Wine Button -->
+    <a href="https://www.buymeacoffee.com/YOUR_USERNAME"
+       target="_blank"
+       onmouseover="document.getElementById('support-message').style.display='block'"
+       onmouseout="document.getElementById('support-message').style.display='none'"
+       onclick="window.VibeAPI.trackInteraction('buy_wine')"
+       style="background: #F3000E; color: white; text-decoration: none; padding: 12px 24px; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 15px rgba(243, 0, 14, 0.4); display: flex; align-items: center; transition: transform 0.2s, box-shadow 0.2s;">
+      <span style="font-size: 20px; margin-right: 8px;">🍷</span>
+      <span>Buy me a wine</span>
+    </a>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+
+  <!-- Custom JS modules -->
+  <script src="js/api.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/map.js"></script>
+
+  <script>
+    // Initialize the app when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('VibeCafe app initializing...');
+      initializeApp();
+    });
+
+    async function initializeApp() {
+      try {
+        // Initialize filters
+        await window.VibeFilters.init();
+
+        // Initialize map
+        await window.VibeMap.init();
+
+        // Hide loading overlay
+        document.getElementById('loading').style.display = 'none';
+      } catch (error) {
+        console.error('Failed to initialize app:', error);
+        document.getElementById('loading').innerHTML = `
+          <div class="loading-content">
+            <p style="color: #e74c3c;">Failed to load data. Please check your connection and try again.</p>
+            <p style="font-size: 0.9em; color: #666;">Error: ${error.message}</p>
+          </div>
+        `;
+      }
+    }
+
+    // Mode switching logic: Work vs Hang
+    let currentMode = 'hang'; // Default to hang mode (show all cafes)
+
+    window.setMode = function(mode) {
+      currentMode = mode;
+
+      // Track analytics
+      window.VibeAPI.trackInteraction(`mode_${mode}`);
+
+      // Update button states
+      document.getElementById('mode-work').classList.toggle('active', mode === 'work');
+      document.getElementById('mode-hang').classList.toggle('active', mode === 'hang');
+
+      // Apply mode-specific filtering
+      if (mode === 'work') {
+        // Work mode: Show cafes good for laptop work
+        // Select work-conducive vibes (OR logic - show cafes with ANY of these)
+        // laptop-friendly: explicit work mentions | quiet-focus: concentration-friendly | specialty-coffee: nomad magnets
+        const workVibes = ['laptop-friendly', 'quiet-focus', 'specialty-coffee'];
+
+        // Auto-select these vibes (will only select ones that exist)
+        if (window.VibeFilters && window.VibeFilters.selectVibes) {
+          window.VibeFilters.selectVibes(workVibes);
+        }
+      } else {
+        // Hang mode: Show all cafes (clear filters)
+        if (window.VibeFilters && window.VibeFilters.clearFilters) {
+          window.VibeFilters.clearFilters();
+        }
+      }
+    };
+
+    // Initialize with Work mode as default (but don't auto-filter yet)
+    // User can click the button to activate filtering
+  </script>
+</body>
+</html>

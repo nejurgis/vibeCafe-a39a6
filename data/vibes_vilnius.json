@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "laptop-friendly",
+    "label": "Laptop Warrior",
+    "color": "#4169E1",
+    "keywords": ["laptop", "wifi", "wi-fi", "outlets", "plugs", "coworking", "computer", "remote work", "work remotely", "workspace", "working area", "work here", "work from", "good for work", "laptop friendly", "bring laptop", "outlets available", "suitable for work", "freelancer", "digital nomad"],
+    "excludeContext": ["work on the", "works on", "worked on", "working on the", "work for them", "work here as", "need to work on", "they work on", "staff work"]
+  },
+  {
+    "tag": "specialty-coffee",
+    "label": "Coffee Snob",
+    "color": "#D2691E",
+    "keywords": ["v60", "chemex", "aeropress", "batch brew", "single origin", "roastery", "specialty coffee", "barista", "flat white", "pour over", "filter coffee", "quality espresso", "third wave", "coffee quality", "best coffee"],
+    "excludeContext": []
+  },
+  {
+    "tag": "fast-wifi",
+    "label": "Zoom Ready",
+    "color": "#32CD32",
+    "keywords": ["fast wifi", "good wifi", "great wifi", "excellent wifi", "good internet", "stable connection", "zoom", "video call", "upload speed", "strong wifi", "reliable internet", "wifi speed"],
+    "excludeContext": ["no wifi", "bad wifi", "slow wifi", "wifi is slow", "wifi sucks", "terrible wifi", "wifi doesn't work"]
+  },
+  {
+    "tag": "quiet-focus",
+    "label": "Deep Work",
+    "color": "#9370DB",
+    "keywords": ["quiet place", "peaceful", "quiet atmosphere", "quiet spot", "library vibe", "silent", "calm atmosphere", "good for reading", "perfect for reading", "study spot", "good for studying", "concentration", "not loud", "not noisy", "not too loud", "nice and quiet"],
+    "excludeContext": ["reading this", "reading reviews", "reading the menu", "not quiet", "not peaceful", "too loud", "very loud", "extremely loud"]
+  },
+  {
+    "tag": "pastry-heaven",
+    "label": "Carb Loading",
+    "color": "#FFD700",
+    "keywords": ["croissant", "fresh croissant", "pastry", "amazing pastry", "bakery", "freshly baked", "cinnamon bun", "pain au chocolat", "sourdough", "fresh bread", "baked goods", "pastries"],
+    "excludeContext": []
+  },
+  {
+    "tag": "people-watching",
+    "label": "People Watching",
+    "color": "#FF69B4",
+    "keywords": ["terrace", "window seat", "great view", "people watching", "busy street", "lively atmosphere", "outdoor seating", "patio", "sidewalk seating"],
+    "excludeContext": []
+  },
+  {
+    "tag": "open-late",
+    "label": "Night Owl",
+    "color": "#191970",
+    "keywords": ["open late", "until midnight", "evening coffee", "late night", "open until", "late hours", "open at night", "night time"],
+    "excludeContext": ["closes late", "not open late"]
+  },
+  {
+    "tag": "cozy-vibe",
+    "label": "Cozy Vibes",
+    "color": "#FF6B6B",
+    "keywords": ["cozy place", "cozy atmosphere", "cosy", "warm atmosphere", "comfortable seating", "homey feel", "inviting space", "welcoming vibe", "intimate setting", "charming place"],
+    "excludeContext": ["not cozy", "not comfortable", "uncomfortable"]
+  }
+]

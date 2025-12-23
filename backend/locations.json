@@ -1,0 +1,97 @@
+[
+  {
+    "id": "canggu",
+    "name": "Canggu, Bali",
+    "center": {
+      "lat": -8.6481,
+      "lng": 115.1372
+    },
+    "zoom": 14,
+    "country": "Indonesia",
+    "search_radius": 3000,
+    "calibration": {
+      "min_reviews": 50,
+      "legend_threshold": 2000,
+      "trap_threshold": 3000,
+      "sweet_spot_min": 200,
+      "sweet_spot_max": 1000,
+      "min_rating": 4.1
+    }
+  },
+  {
+    "id": "vilnius",
+    "name": "Vilnius",
+    "center": {
+      "lat": 54.6872,
+      "lng": 25.2797
+    },
+    "zoom": 13,
+    "country": "Lithuania",
+    "search_radius": 5000,
+    "calibration": {
+      "min_reviews": 30,
+      "legend_threshold": 600,
+      "trap_threshold": 1200,
+      "sweet_spot_min": 60,
+      "sweet_spot_max": 300,
+      "min_rating": 4.2
+    }
+  },
+  {
+    "id": "tokyo",
+    "name": "Tokyo",
+    "center": {
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "zoom": 12,
+    "country": "Japan",
+    "search_radius": 5000,
+    "calibration": {
+      "min_reviews": 100,
+      "legend_threshold": 5000,
+      "trap_threshold": 8000,
+      "sweet_spot_min": 500,
+      "sweet_spot_max": 2500,
+      "min_rating": 4.0
+    }
+  },
+  {
+    "id": "lisbon",
+    "name": "Lisbon",
+    "center": {
+      "lat": 38.7223,
+      "lng": -9.1393
+    },
+    "zoom": 13,
+    "country": "Portugal",
+    "search_radius": 4000,
+    "calibration": {
+      "min_reviews": 40,
+      "legend_threshold": 1500,
+      "trap_threshold": 2500,
+      "sweet_spot_min": 150,
+      "sweet_spot_max": 750,
+      "min_rating": 4.2
+    }
+  },
+  {
+    "id": "chiang-mai",
+    "name": "Chiang Mai",
+    "center": {
+      "lat": 18.7883,
+      "lng": 98.9853
+    },
+    "zoom": 13,
+    "country": "Thailand",
+    "search_radius": 4000,
+    "calibration": {
+      "min_reviews": 40,
+      "legend_threshold": 1200,
+      "trap_threshold": 2000,
+      "sweet_spot_min": 120,
+      "sweet_spot_max": 600,
+      "min_rating": 4.1
+    }
+  }
+]
